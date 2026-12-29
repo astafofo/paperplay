@@ -1,0 +1,208 @@
+/* PaperPlay design tokens — canonical palette and materials */
+
+:root {
+  /* Canonical palette (fixed, never themed) */
+  --c-coral: #ed806d;
+  --c-sage: #8faf98;
+  --c-sky: #8caac8;
+  --c-honey: #ebcb77;
+  --c-ink: #292724;
+  --c-rice: #f5efe4;
+  --c-coral-deep: #c25c4a;
+  --c-sage-deep: #5c7d67;
+  --c-sky-deep: #5c7e9f;
+  --c-honey-deep: #b4923f;
+
+  --on-accent: #292724;
+
+  /* Material: Rice Paper (default) */
+  --paper: #f5efe4;
+  --paper-soft: #faf6ee;
+  --paper-deep: #e9e0d0;
+  --paper-edge: #d7cbb7;
+  --paper-rgb: 245, 239, 228;
+  --ink: #292724;
+  --ink-soft: #58534b;
+  --ink-faint: #837c70;
+  --ink-rgb: 41, 39, 36;
+  --white: #fffdf8;
+  --shadow-rgb: 58, 42, 25;
+  --grain-opacity: 0.26;
+  --grain-blend: multiply;
+
+  --coral: var(--c-coral);
+  --coral-deep: var(--c-coral-deep);
+  --coral-soft: #f6c3b9;
+  --sage: var(--c-sage);
+  --sage-deep: var(--c-sage-deep);
+  --sage-soft: #cbd9c8;
+  --sky: var(--c-sky);
+  --sky-deep: var(--c-sky-deep);
+  --sky-soft: #c9d8e6;
+  --honey: var(--c-honey);
+  --honey-deep: var(--c-honey-deep);
+  --honey-soft: #f4e3b7;
+
+  /* Type */
+  --font-display: 'Fraunces Variable', 'Iowan Old Style', Georgia, serif;
+  --font-body: 'DM Sans Variable', 'Avenir Next', 'Segoe UI', sans-serif;
+
+  /* Layout */
+  --page-max: 1280px;
+  --gutter: clamp(18px, 4.2vw, 56px);
+  --header-h: 76px;
+  --section-gap: clamp(64px, 9vw, 124px);
+
+  /* Radii: paper-cut, never fully pill except rare stamps */
+  --r-xs: 3px;
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 16px;
+  --r-fold: 10px 12px 8px 14px;
+
+  /* Elevation: warm, short, paper-layer shadows */
+  --shadow-1: 0 1px 1px rgba(var(--shadow-rgb), 0.07), 0 4px 10px -4px rgba(var(--shadow-rgb), 0.1);
+  --shadow-2: 0 2px 2px rgba(var(--shadow-rgb), 0.07), 0 14px 28px -12px rgba(var(--shadow-rgb), 0.22);
+  --shadow-3: 0 4px 4px rgba(var(--shadow-rgb), 0.08), 0 28px 50px -22px rgba(var(--shadow-rgb), 0.32);
+  --shadow-hard: 3px 4px 0 rgba(var(--shadow-rgb), 0.2);
+  --shadow-hard-sm: 2px 2px 0 rgba(var(--shadow-rgb), 0.18);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 0.8, 0.28, 1);
+  --ease-settle: cubic-bezier(0.34, 1.12, 0.64, 1);
+  --t-fast: 140ms;
+  --t-mid: 240ms;
+  --t-slow: 480ms;
+
+  /* Paper grain (inline SVG fractal noise) */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.3 0 0 0 0 0.24 0 0 0 0 0.17 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --fibre: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012 0.28' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.4 0 0 0 0 0.34 0 0 0 0 0.25 0 0 0 0.3 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+}
+
+/* Cool blue-white stock */
+[data-theme='sora'] {
+  --paper: #e9f0f4;
+  --paper-soft: #f4f8fa;
+  --paper-deep: #d9e3ea;
+  --paper-edge: #c2d1dc;
+  --paper-rgb: 233, 240, 244;
+  --ink: #25303b;
+  --ink-soft: #4e5c69;
+  --ink-faint: #7a8793;
+  --ink-rgb: 37, 48, 59;
+  --white: #fcfdfe;
+  --shadow-rgb: 34, 52, 70;
+  --coral-soft: #f4c5bd;
+  --sage-soft: #ccd9d0;
+  --sky-soft: #c6d8e8;
+  --honey-soft: #f2e4bf;
+}
+
+/* Soft green cellophane */
+[data-theme='matcha'] {
+  --paper: #edf0e4;
+  --paper-soft: #f5f7ee;
+  --paper-deep: #dfe4d2;
+  --paper-edge: #cad2bb;
+  --paper-rgb: 237, 240, 228;
+  --ink: #283026;
+  --ink-soft: #525d4d;
+  --ink-faint: #7d8774;
+  --ink-rgb: 40, 48, 38;
+  --white: #fbfcf7;
+  --shadow-rgb: 43, 50, 33;
+  --coral-soft: #f3c2b8;
+  --sage-soft: #c8d8c8;
+  --sky-soft: #c8d7e2;
+  --honey-soft: #f2e2b8;
+}
+
+/* Blush stock */
+[data-theme='sakura'] {
+  --paper: #f7ebe5;
+  --paper-soft: #fbf4f0;
+  --paper-deep: #efdcd4;
+  --paper-edge: #dfc6bc;
+  --paper-rgb: 247, 235, 229;
+  --ink: #382825;
+  --ink-soft: #644f4b;
+  --ink-faint: #917a74;
+  --ink-rgb: 56, 40, 37;
+  --white: #fff9f5;
+  --shadow-rgb: 64, 37, 28;
+  --coral-soft: #f4c2b9;
+  --sage-soft: #cfd9cc;
+  --sky-soft: #cdd8e3;
+  --honey-soft: #f4e1b6;
+}
+
+/* Warm honeyed stock */
+[data-theme='honey'] {
+  --paper: #f6eedb;
+  --paper-soft: #fbf6e8;
+  --paper-deep: #ece0c5;
+  --paper-edge: #dacba8;
+  --paper-rgb: 246, 238, 219;
+  --ink: #322a1c;
+  --ink-soft: #5f5541;
+  --ink-faint: #8b7f68;
+  --ink-rgb: 50, 42, 28;
+  --white: #fffbf0;
+  --shadow-rgb: 62, 48, 22;
+  --coral-soft: #f5c5b5;
+  --sage-soft: #ced8c2;
+  --sky-soft: #cbd6e0;
+  --honey-soft: #f4e0ad;
+}
+
+/* Night paper */
+[data-theme='sumi'] {
+  --paper: #252320;
+  --paper-soft: #2f2b27;
+  --paper-deep: #1c1a18;
+  --paper-edge: #403b35;
+  --paper-rgb: 37, 35, 32;
+  --ink: #f4eee2;
+  --ink-soft: #c8c0b2;
+  --ink-faint: #968e80;
+  --ink-rgb: 244, 238, 226;
+  --white: #37322d;
+  --shadow-rgb: 0, 0, 0;
+  --grain-opacity: 0.13;
+  --grain-blend: screen;
+  --coral-soft: #6d4038;
+  --sage-soft: #36453b;
+  --sky-soft: #354555;
+  --honey-soft: #5b4a26;
+  --coral-deep: #f09b8b;
+  --sage-deep: #a9c5b1;
+  --sky-deep: #a3bed9;
+  --honey-deep: #f0d691;
+}
+
+/* Accent scopes */
+[data-accent='coral'] {
+  --accent: var(--coral);
+  --accent-deep: var(--coral-deep);
+  --accent-soft: var(--coral-soft);
+}
+[data-accent='sky'] {
+  --accent: var(--sky);
+  --accent-deep: var(--sky-deep);
+  --accent-soft: var(--sky-soft);
+}
+[data-accent='sage'] {
+  --accent: var(--sage);
+  --accent-deep: var(--sage-deep);
+  --accent-soft: var(--sage-soft);
+}
+[data-accent='honey'] {
+  --accent: var(--honey);
+  --accent-deep: var(--honey-deep);
+  --accent-soft: var(--honey-soft);
+}
+[data-accent='ink'] {
+  --accent: var(--ink);
+  --accent-deep: var(--ink);
+  --accent-soft: var(--paper-deep);
+}

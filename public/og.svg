@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#F5EFE4"/>
+  <circle cx="930" cy="270" r="215" fill="#EBCB77"/>
+  <polygon points="0,560 1200,500 1200,630 0,630" fill="#E7DBC8"/>
+  <polygon points="0,590 1200,545 1200,630 0,630" fill="#D4C4AC"/>
+  <g transform="translate(720 120)">
+    <polygon points="90,220 160,90 248,120 190,320" fill="#EBCB77" stroke="#292724" stroke-width="7" stroke-linejoin="round"/>
+    <polygon points="20,300 -120,190 -190,180 -130,230 -10,350" fill="#ED806D" stroke="#292724" stroke-width="7" stroke-linejoin="round"/>
+    <polygon points="-190,180 -250,158 -208,206" fill="#EBCB77" stroke="#292724" stroke-width="7" stroke-linejoin="round"/>
+    <polygon points="20,300 160,180 270,250 100,380" fill="#ED806D" stroke="#292724" stroke-width="7" stroke-linejoin="round"/>
+    <polygon points="270,250 365,300 345,355 240,355" fill="#C25C4A" stroke="#292724" stroke-width="7" stroke-linejoin="round"/>
+    <polygon points="140,210 260,60 330,240 210,300" fill="#FFF9EE" stroke="#292724" stroke-width="7" stroke-linejoin="round"/>
+  </g>
+  <g transform="translate(74 88)">
+    <polygon points="18,36 42,10 54,30 32,54" fill="#ED806D" stroke="#292724" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="42,10 58,0 64,24 54,30" fill="#EBCB77" stroke="#292724" stroke-width="4" stroke-linejoin="round"/>
+    <text x="82" y="46" font-family="Georgia, 'Times New Roman', serif" font-size="64" font-weight="700" fill="#292724">PaperPlay</text>
+  </g>
+  <text x="78" y="330" font-family="Georgia, 'Times New Roman', serif" font-size="112" font-weight="700" fill="#292724">Small games,</text>
+  <text x="78" y="438" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="112" font-weight="500" fill="#C25C4A">beautifully folded.</text>
+  <text x="82" y="516" font-family="Verdana, sans-serif" font-size="24" letter-spacing="3" fill="#58534B">EIGHT HANDCRAFTED BROWSER GAMES · FREE TO PLAY</text>
+</svg>

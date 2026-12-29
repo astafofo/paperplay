@@ -1,0 +1,91 @@
+.flight-game {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--paper);
+  user-select: none;
+  -webkit-user-select: none;
+}
+.flight-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+.flight-canvas:active {
+  cursor: grabbing;
+}
+.flight-title__leaf {
+  --leaf-bg: var(--c-sky);
+}
+.flight-hud {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  z-index: 4;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  pointer-events: none;
+}
+.flight-hud__group {
+  display: flex;
+  gap: 8px;
+}
+.flight-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  padding: 0.4rem 0.72rem 0.46rem;
+  background-color: var(--paper-soft);
+  background-image: var(--grain);
+  background-size: 200px;
+  background-blend-mode: multiply;
+  border: 1.5px solid var(--c-ink);
+  border-radius: 6px 10px 6px 11px;
+  box-shadow: 2px 3px 0 rgba(41, 39, 36, 0.26);
+  line-height: 1.05;
+  color: var(--c-ink);
+}
+[data-theme='sumi'] .flight-stat {
+  background-blend-mode: screen;
+}
+.flight-stat span {
+  font-size: 0.54rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--c-ink);
+  opacity: 0.72;
+}
+.flight-stat strong {
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 2.2vw, 1.3rem);
+  font-weight: 640;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.flight-best {
+  padding: 0.34rem 0.65rem;
+  background: var(--c-ink);
+  color: var(--c-rice);
+  border-radius: 4px 7px 4px 8px;
+  font-size: 0.68rem;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  box-shadow: 2px 3px 0 rgba(41, 39, 36, 0.22);
+}
+@media (max-width: 480px) {
+  .flight-hud {
+    top: 8px;
+    left: 8px;
+    right: 8px;
+  }
+  .flight-best {
+    display: none;
+  }
+}
