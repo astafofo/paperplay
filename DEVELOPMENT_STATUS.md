@@ -64,6 +64,7 @@ Run against the dev server (`http://127.0.0.1:5173`) and repeated against the pr
 - Git repository on `main`; source, docs and lockfile committed (`dist/`, `node_modules/`, `.vercel/` ignored).
 - GitHub: [astafofo/paperplay](https://github.com/astafofo/paperplay) — public repository, `main` pushed.
 - Vercel Hobby project `astafofos-projects/paperplay`: production deployment `dpl_HBtgnTCpHYr34vd4MgHoudsMWMvV` live at **https://paperplay-delta.vercel.app** (Vite preset: build `npm run build`, output `dist`, SPA rewrites and security/cache headers from `vercel.json`).
+- The Vercel project is linked to the GitHub repository, so pushes to `main` deploy to production automatically (verified by the deployment triggered from commit `d0b609d`).
 
 ## Known notes
 

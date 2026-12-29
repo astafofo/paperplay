@@ -143,7 +143,7 @@ PaperPlay is live on Vercel at [paperplay-delta.vercel.app](https://paperplay-de
 - **SPA fallback:** non-asset paths rewrite to `/index.html`, so direct URL refreshes on `/play/golf`, `/folio`, and others work
 - **Caching:** hashed files under `/assets/*` are immutable; long-lived security headers are added for all paths
 
-To deploy your own copy, import the repository into Vercel or run `npx vercel` from the project root. No environment variables or backend services are required.
+To deploy your own copy, import the repository into Vercel or run `npx vercel` from the project root. No environment variables or backend services are required. The public repository is connected to the Vercel project, so every push to `main` deploys to production automatically.
 
 ## Credits and license
 
