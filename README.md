@@ -4,6 +4,8 @@
 
 Everything you see is drawn in code: the folded-paper illustrations, the thumbnails, the origami characters and the paper grain. Every sound and the quiet background music are synthesized in the browser with the Web Audio API.
 
+**Live site:** [paperplay-delta.vercel.app](https://paperplay-delta.vercel.app) · **Source:** [github.com/astafofo/paperplay](https://github.com/astafofo/paperplay)
+
 ## The collection
 
 | Plate | Game | Type | How it plays |
@@ -133,7 +135,7 @@ The unit suite covers the shared store and achievements plus the pure logic of e
 
 ## Deployment
 
-PaperPlay is a static single-page app. `vercel.json` configures the Vercel Hobby project:
+PaperPlay is live on Vercel at [paperplay-delta.vercel.app](https://paperplay-delta.vercel.app). It is a static single-page app. `vercel.json` configures the Vercel Hobby project:
 
 - **Framework:** Vite
 - **Build command:** `npm run build`

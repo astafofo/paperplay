@@ -15,7 +15,7 @@ All eight games, the shared platform, progression, documentation and production 
 | E — Paper Chess, Paper Golf | Done | Chess: chess.js rules, local 2P + 3 AI levels, undo/history/promotion/draw detection. Golf: 6 handcrafted holes, slingshot + power-meter putting, deterministic physics, sand/water/wall hazards, par 20 card |
 | F — Progression, achievements, personalization | Done | 23 achievements, 6 themes, bests/labels, recents, favourites, stats, active time, validated export/import, reset, toasts |
 | G — Refinement, performance, accessibility | Done | Lazy game chunks, DPR cap 2, listener/RAF/audio cleanup, focus-trapped dialogs, reduced-motion paths, mobile/landscape layouts verified |
-| H — Verification and deployment | In progress | Checks, browser smoke tests, docs complete; GitHub + Vercel publishing in progress |
+| H — Verification and deployment | Done | All checks and browser tests passed; docs complete; GitHub repository public; Vercel production deployment live at https://paperplay-delta.vercel.app |
 
 ## Environment
 
@@ -52,12 +52,18 @@ Run against the dev server (`http://127.0.0.1:5173`) and repeated against the pr
 - **Paper Golf:** full six-hole round completed at −8 (three aces and three birdies, 12 strokes) → "3 aces in one round." end sheet with six-hole scorecard, 1,630 points stored (`bestScore: 1630`, label `1630 pts · −8 · 12 strokes`, `bestToPar: -8`, `bestStrokes: 12`, `rounds: 1`, `aces: 3`, `goodRounds: 1`), unlocking First Fold, Under Par and Hole in One; pointer slingshot, keyboard/Space charge, on-screen aim buttons, Hold-to-putt button, pause-during-charge reset, shell restart, water penalty and reset to last safe spot, and Leave table; console clean.
 - **Responsive:** 390×844 portrait (home, menu, settings, folio, all eight games), 844×390 landscape (golf, match, home). No horizontal overflow; short-landscape shell min-height fixed so golf's bottom control deck sits fully in view (bottom 384 of 390); in-play toasts moved clear of controls on mobile/landscape and lifted above the desktop golf deck.
 - **Production preview:** all routes and games start from `http://127.0.0.1:4173`; fonts loaded locally; **0 external requests**, 0 failed requests, 0 console/page errors.
+- **Live deployment** (`https://paperplay-delta.vercel.app`, 2026-12-29):
+  - `GET /` → 200; title and 8 gallery cards render; custom fonts load from the same origin; visuals confirmed by screenshot.
+  - Direct loads of `/folio`, `/play/golf`, `/play/chess`, `/play/maze`, `/play/match` and unknown paths all return 200 and render the right page via SPA rewrites; hard refresh on `/play/golf` works.
+  - On the live build, starting Golf and putting hole 1 produced the Hole in One banner; `paperplay.progress.v1` written locally on the `paperplay-delta.vercel.app` origin.
+  - Landscape phone check (844×390): Golf controls end at 384px inside a 390px viewport, no page scroll.
+  - 0 external requests, 0 failed requests, 0 console/page errors.
 
 ### Publishing
 
-- Git repository initialised on `main`; source, docs and lockfile committed (`dist/`, `node_modules/` ignored).
-- GitHub: `astafofo/paperplay` (public) — pending push.
-- Vercel Hobby production deployment with Vite preset and SPA rewrites — pending.
+- Git repository on `main`; source, docs and lockfile committed (`dist/`, `node_modules/`, `.vercel/` ignored).
+- GitHub: [astafofo/paperplay](https://github.com/astafofo/paperplay) — public repository, `main` pushed.
+- Vercel Hobby project `astafofos-projects/paperplay`: production deployment `dpl_HBtgnTCpHYr34vd4MgHoudsMWMvV` live at **https://paperplay-delta.vercel.app** (Vite preset: build `npm run build`, output `dist`, SPA rewrites and security/cache headers from `vercel.json`).
 
 ## Known notes
 
