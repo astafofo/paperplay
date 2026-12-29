@@ -12,6 +12,7 @@ import {
   metresFromWorld,
   obstacleBox,
   scoreDashRun,
+  stepFoxAir,
   type Box,
   type DashObstacle,
 } from './logic';
@@ -169,5 +170,103 @@ describe('jumpApex', () => {
     for (const u of [0.5, 1, 1.5, 2]) {
       expect(jumpApex(u)).toBeGreaterThan(jumpApex(u, true));
     }
+  });
+});
+
+describe('stepFoxAir', () => {
+  const U = 1;
+  const DT = 1 / 60;
+
+  function simulate(dt: number, u = U, start = { foxY: 1, foxVY: -DASH_JUMP * u }) {
+    const fox = { ...start };
+    let maxY = fox.foxY;
+    let steps = 0;
+    let landed = false;
+    let firstY = fox.foxY;
+    while (!landed && steps < 10000) {
+      landed = stepFoxAir(fox, dt, u);
+      if (steps === 0) firstY = fox.foxY;
+      maxY = Math.max(maxY, fox.foxY);
+      steps += 1;
+    }
+    return { fox, maxY, firstY, time: steps * dt, landed };
+  }
+
+  it('lifts off on the very first step instead of clamping back to the ground', () => {
+    const fox = { foxY: 1, foxVY: -DASH_JUMP * U };
+    const landed = stepFoxAir(fox, DT, U);
+    expect(landed).toBe(false);
+    expect(fox.foxY).toBeGreaterThan(10);
+    expect(fox.foxY).toBeCloseTo(1 + DASH_JUMP * DT - 0.5 * DASH_GRAVITY * DT * DT, 6);
+    expect(fox.foxVY).toBeCloseTo(-DASH_JUMP + DASH_GRAVITY * DT, 6);
+  });
+
+  it('rises to the analytic apex, then lands and resets on descent', () => {
+    const run = simulate(1 / 240);
+    expect(run.landed).toBe(true);
+    expect(run.maxY).toBeCloseTo(jumpApex(U) + 1, 0);
+    expect(run.maxY).toBeGreaterThan(jumpApex(U));
+    // Half of the flight is spent rising; the fox must not be snapped down while foxVY is negative.
+    expect(run.time).toBeGreaterThan((2 * DASH_JUMP) / DASH_GRAVITY - 0.02);
+    expect(run.time).toBeLessThan((2 * DASH_JUMP) / DASH_GRAVITY + 0.05);
+    expect(run.fox).toEqual({ foxY: 0, foxVY: 0 });
+    expect(run.firstY).toBeGreaterThan(1);
+  });
+
+  it('keeps the same arc at 60 fps, 120 fps and 240 fps', () => {
+    const a = simulate(1 / 60);
+    const b = simulate(1 / 120);
+    const c = simulate(1 / 240);
+    expect(Math.abs(a.maxY - c.maxY)).toBeLessThan(0.5);
+    expect(Math.abs(b.maxY - c.maxY)).toBeLessThan(0.2);
+    expect(Math.abs(a.time - c.time)).toBeLessThan(1 / 60 + 1e-9);
+    expect(a.landed && b.landed && c.landed).toBe(true);
+  });
+
+  it('scales the apex linearly with the unit scale u', () => {
+    const small = simulate(1 / 240, 0.7);
+    const large = simulate(1 / 240, 1.18);
+    expect(small.maxY).toBeCloseTo(jumpApex(0.7) + 1, 0);
+    expect(large.maxY).toBeCloseTo(jumpApex(1.18) + 1, 0);
+    expect(large.maxY / small.maxY).toBeGreaterThan(1.5);
+  });
+
+  it('falls faster when a mid-air tuck adds downward velocity', () => {
+    const plain = { foxY: 1, foxVY: -DASH_JUMP * U };
+    const tucked = { foxY: 1, foxVY: -DASH_JUMP * U };
+    let plainSteps = 0;
+    let tuckedSteps = 0;
+    for (let i = 0; i < 400; i += 1) {
+      if (tucked.foxVY < 0 && i === 12) tucked.foxVY += 1100 * U;
+      if (!stepFoxAir(tucked, DT, U)) tuckedSteps += 1;
+      else break;
+    }
+    let landed = false;
+    while (!landed && plainSteps < 400) {
+      landed = stepFoxAir(plain, DT, U);
+      plainSteps += 1;
+    }
+    expect(tuckedSteps).toBeLessThan(plainSteps - 8);
+  });
+
+  it('lets a double jump gain extra height mid-rise', () => {
+    const fox = { foxY: 1, foxVY: -DASH_JUMP * U };
+    for (let i = 0; i < 15; i += 1) stepFoxAir(fox, DT, U);
+    const heightBefore = fox.foxY;
+    expect(heightBefore).toBeGreaterThan(50);
+    // pressJump() overwrites velocity with the weaker double-jump impulse.
+    fox.foxVY = -DASH_DOUBLE_JUMP * U;
+    let maxY = fox.foxY;
+    let landed = false;
+    let steps = 0;
+    while (!landed && steps < 200) {
+      landed = stepFoxAir(fox, DT, U);
+      maxY = Math.max(maxY, fox.foxY);
+      steps += 1;
+    }
+    expect(landed).toBe(true);
+    expect(maxY).toBeGreaterThan(jumpApex(U));
+    expect(maxY).toBeGreaterThan(jumpApex(U, true));
+    expect(maxY).toBeLessThan(heightBefore + jumpApex(U, true) + 2);
   });
 });

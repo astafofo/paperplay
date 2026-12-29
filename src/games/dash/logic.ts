@@ -65,3 +65,32 @@ export function jumpApex(u: number, doubleJump = false): number {
   const v = (doubleJump ? DASH_DOUBLE_JUMP : DASH_JUMP) * u;
   return (v * v) / (2 * DASH_GRAVITY * u);
 }
+
+export interface FoxAir {
+  /** Height of the fox's feet above the ground line, in CSS pixels. */
+  foxY: number;
+  /** Vertical speed in CSS px/s. Negative is upward (screen-space y grows down). */
+  foxVY: number;
+}
+
+/**
+ * Advances a jumping fox by one step of `dt` seconds at scale `u`, using exact
+ * constant-acceleration kinematics. Returns true on the step where the fox
+ * touches back down (the caller resets position, velocity and jump count).
+ *
+ * `foxY` is height above the ground, so upward velocity (negative `foxVY`)
+ * must increase it. Guarding the landing test with `foxVY > 0` keeps a fresh
+ * jump alive during its first frame instead of clamping it back to the floor.
+ */
+export function stepFoxAir(fox: FoxAir, dt: number, u: number): boolean {
+  const gravity = DASH_GRAVITY * u;
+  const prevVY = fox.foxVY;
+  fox.foxY -= prevVY * dt + 0.5 * gravity * dt * dt;
+  fox.foxVY = prevVY + gravity * dt;
+  if (fox.foxY <= 0 && fox.foxVY > 0) {
+    fox.foxY = 0;
+    fox.foxVY = 0;
+    return true;
+  }
+  return false;
+}

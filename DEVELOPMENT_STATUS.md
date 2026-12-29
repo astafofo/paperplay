@@ -31,7 +31,7 @@ All eight games, the shared platform, progression, documentation and production 
 | --- | --- |
 | `npm run typecheck` | Passed, 0 errors |
 | `npm run lint` | Passed, 0 errors, 2 fast-refresh warnings (`GameContext.tsx`, `match/AnimalArt.tsx`) |
-| `npm run test` | Passed: 10 files, 267 tests (store 46, achievements 36, match 21, blocks 28, dash 20, flight 18, maze 49, stack 19, chess 13, golf 17) |
+| `npm run test` | Passed: 10 files, 273 tests (store 46, achievements 36, match 21, blocks 28, dash 26, flight 18, maze 49, stack 19, chess 13, golf 17) |
 | `npm run build` | Passed, built in ~12.8 s into `dist/` |
 
 ### Browser smoke checks (Playwright driving system Chrome)
@@ -44,7 +44,10 @@ Run against the dev server (`http://127.0.0.1:5173`) and repeated against the pr
 - **Routing:** direct loads and refreshes on `/play/:id` (all eight) and `/folio` return 200; unknown route renders the folded-away page.
 - **Paper Match:** full table cleared by pairing cards; rating S, score 950 recorded; achievements and end sheet shown.
 - **Paper Blocks:** pieces placed by pointer; line sweep and scoring verified; no duplicate-key warnings.
-- **Paper Dash:** title, start, jump, pause/resume, game over, end sheet; run persisted (best distance/cranes).
+- **Paper Dash:** title, start, jump, pause/resume, game over, end sheet; run persisted (best distance/cranes). After the jump fix below, re-verified on a fresh production build: Space, ArrowUp, canvas pointer and the on-screen Jump button all lift the fox (≈225 px single-jump apex, ≈326 px with a double jump) and land cleanly; a live run scored 60 m, 1 crane (65 pts) and stored it; Run again restarts. Touch checks on 390×844, 844×390 and 1440×900 touch contexts all register both canvas tap and Jump button taps.
+- **Post-release fixes (2026-12-29):**
+  - *Paper Dash jump never left the ground.* The airborne step integrated `foxY += foxVY·dt` then clamped `foxY <= 0` back to the ground, so the first frame of every jump snapped the fox down and reset it to grounded. Extracted `stepFoxAir` in `src/games/dash/logic.ts` (exact constant-acceleration step, landing only when descending) with 6 new unit tests covering lift-off, apex, frame-rate independence, scale and tuck/double-jump behaviour.
+  - *In-play notices on touch tablets/desktops.* On wide touch screens the bottom-right toast could cover the Jump button; in-game toasts now open below the HUD at top-right unless the primary pointer is fine.
 - **Paper Flight:** title, start, steering, crash, end sheet; run persisted (best stars/score).
 - **Paper Maze:** full three-garden round solved programmatically against the canvas (15×15, 17×17, 19×19); garden dialogs, timer, final result and stored record verified.
 - **Paper Stack:** title, start, four drops, HUD height and score updating.

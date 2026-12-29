@@ -17,7 +17,6 @@ import {
 } from '../canvas';
 import {
   DASH_DOUBLE_JUMP,
-  DASH_GRAVITY,
   DASH_JUMP,
   DASH_TUCK_TIME,
   boxesOverlap,
@@ -26,6 +25,7 @@ import {
   metresFromWorld,
   obstacleBox,
   scoreDashRun,
+  stepFoxAir,
   type DashObstacle,
   type DashObstacleKind,
 } from './logic';
@@ -269,11 +269,8 @@ function stepDash(
   // Tuck timer & fox vertical motion.
   if (g.tuckTimer > 0) g.tuckTimer = Math.max(0, g.tuckTimer - dt);
   if (!g.onGround) {
-    g.foxVY += DASH_GRAVITY * u * dt;
-    g.foxY += g.foxVY * dt;
-    if (g.foxY <= 0) {
-      g.foxY = 0;
-      g.foxVY = 0;
+    const landed = stepFoxAir(g, dt, u);
+    if (landed) {
       g.onGround = true;
       g.jumps = 0;
       dustPuff(g, px - 8 * u, groundY, u, pal, 4, 0.8);

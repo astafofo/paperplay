@@ -714,6 +714,21 @@ ol {
   body:has(.golf-game) .toast-stack {
     bottom: 102px;
   }
+  /* On touch tablets/laptops the on-screen play buttons sit bottom-right, so
+     notices open below the HUD at the top instead of covering them. */
+  body:has(.game-shell) .toast-stack {
+    top: 70px;
+    bottom: auto;
+  }
+}
+@media (min-width: 641px) and (min-height: 540px) and (pointer: fine) {
+  body:has(.game-shell) .toast-stack {
+    bottom: clamp(12px, 2.5vw, 28px);
+    top: auto;
+  }
+  body:has(.golf-game) .toast-stack {
+    bottom: 102px;
+  }
 }
 @media (max-width: 640px) {
   body {
